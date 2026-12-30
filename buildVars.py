@@ -25,7 +25,7 @@ addon_info = AddonInfo(
 	addon_version="33.0.0",
 	# Brief changelog for this version
 	# Translators: what's new content for the add-on version to be shown in the add-on store
-	addon_changelog=_('Updates to translations.'),
+	addon_changelog=_('* Exclusions now apply to blank characters when typing.'),
 	# Author(s)
 	addon_author='Noelia Ruiz Martínez <nrm1977@gmail.com>',
 	# URL for the add-on documentation support
