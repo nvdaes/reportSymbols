@@ -80,6 +80,8 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 		nextHandler()
 		if api.isTypingProtected():
 			return
+		if ch in config.conf["reportSymbols"]["excludedSymbols"]:
+			return
 		typingEchoMode = config.conf["keyboard"]["speakTypedCharacters"]
 		if (
 			typingEchoMode == config.configFlags.TypingEcho.OFF.value
@@ -94,7 +96,6 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 				and not ch.isalnum()
 				and not ch.isspace()
 				and ord(ch) >= 32
-				and ch not in config.conf["reportSymbols"]["excludedSymbols"]
 			):
 				speech.speakSpelling(ch)
 			elif config.conf["reportSymbols"]["speakTypedSpaces"] and ord(ch) == 32:
